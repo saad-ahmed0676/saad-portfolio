@@ -1,25 +1,24 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Services from "@/components/Services";
-import Experience from "@/components/Experience";
-import TechMarquee from "@/components/TechMarquee";
 import Projects from "@/components/Projects";
-import Certificates from "@/components/Certificates";
+import About from "@/components/About";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="bg-base text-cream min-h-screen">
+    <>
+      <a className="skip" href="#work">
+        Skip to projects
+      </a>
       <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <Experience />
-      <TechMarquee />
-      <Projects />
-      <Certificates />
+      <main>
+        <Hero />
+        <Projects />
+        <About />
+        <Experience />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

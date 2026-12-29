@@ -1,93 +1,132 @@
-'use client';
+"use client";
 
-import { projects, githubProfile } from '@/lib/data';
-import TiltCard from './TiltCard';
-import KineticHeading from './KineticHeading';
+import Image from "next/image";
+import { useState } from "react";
+import { githubProfile } from "@/lib/data";
+import { projectFilters, projects, type ProjectFilter } from "@/lib/projects";
+import styles from "./Projects.module.css";
+
+function Arrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+  const { title, description, stack, repo, cover } = project;
+  // Sonic is documented on the profile but has no public source repository.
+  const path = repo ?? "saad-ahmed0676#-featured-projects";
+  const action = repo ? "View code" : "GitHub profile";
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.cover}>
+        <Image
+          src={`/projects/${cover}.webp`}
+          alt=""
+          fill
+          sizes="(min-width: 1440px) 400px, (min-width: 1000px) 28vw, (min-width: 680px) 44vw, 94vw"
+        />
+      </div>
+      <div className={styles.body}>
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <div className={styles.meta}>
+          <ul className={styles.stack} aria-label="Technologies">
+            {stack.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
+          <a
+            className={styles.action}
+            href={`${githubProfile}/${path}`}
+            aria-label={`${action} — ${title} (opens in a new tab)`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {action} <Arrow />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Projects() {
+  const [filter, setFilter] = useState<ProjectFilter>("All");
+  const visible = projects.filter(
+    (project) => filter === "All" || project.categories.includes(filter),
+  );
+
   return (
-    <section id="work" className="py-28 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex items-end justify-between mb-12">
-          <p className="label">Selected <span className="text-accent">Work</span></p>
-          <a
-            href={githubProfile}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline text-[10px] hidden sm:inline-flex"
+    <section id="work" className="section" aria-labelledby="projects-title">
+      <div className="shell">
+        <div className={styles.header}>
+          <div>
+            <p className="eyebrow">01 / Work</p>
+            <h2 id="projects-title" className="section-title">
+              Projects
+            </h2>
+          </div>
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="Filter projects"
           >
-            All Repos →
-          </a>
+            {projectFilters.map((category) => (
+              <button
+                type="button"
+                key={category}
+                aria-pressed={category === filter}
+                onClick={() => setFilter(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
-
-        <KineticHeading
-          as="h2"
-          className="headline text-3xl sm:text-5xl mb-14 kinetic-heading"
-          tokens={[
-            { text: 'FEATURED' },
-            { text: 'PROJECTS', accent: true },
-          ]}
-        />
-
-        {/* Project list — Minh Pham-style row layout with 2.5D tilt */}
-        <div className="space-y-0">
-          {projects.map((p, i) => (
-            <TiltCard
-              key={i}
-              maxTilt={3}
-              glare={true}
-              data-cursor-label="EXPLORE"
-              className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-7 border-b border-white/5 hover:border-accent/20 transition-colors duration-300 rounded-lg px-2"
-            >
-              {/* Index */}
-              <span className="font-mono text-[10px] text-muted min-w-[28px]">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-
-              {/* Title */}
-              <h3 className="font-display font-bold text-xl md:text-2xl uppercase text-cream group-hover:text-accent transition-colors duration-300 flex-1">
-                {p.title}
-              </h3>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 flex-shrink-0">
-                {p.tags.map((t, ti) => (
-                  <span key={ti} className="tag">{t}</span>
-                ))}
-              </div>
-
-              {/* Description — visible on hover */}
-              <p className="text-muted text-xs leading-relaxed max-w-xs hidden lg:block opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                {p.description}
-              </p>
-
-              {/* Action links */}
-              <div className="flex gap-3 flex-shrink-0">
-                {p.demo && (
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn-outline text-[10px] py-1 px-3">Demo</a>
-                )}
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn-outline text-[10px] py-1 px-3">GitHub</a>
-                )}
-                {p.report && (
-                  <a href={p.report} target="_blank" rel="noopener noreferrer" className="btn-outline text-[10px] py-1 px-3">Report</a>
-                )}
-              </div>
-            </TiltCard>
+        <p role="status" className={styles.status}>
+          Showing {visible.length} of {projects.length} projects
+        </p>
+        <div className={styles.grid}>
+          {visible.map((project) => (
+            <ProjectCard key={project.cover} project={project} />
           ))}
-        </div>
-
-        {/* GitHub CTA */}
-        <div className="mt-12 flex items-center gap-6">
-          <a
-            href={githubProfile}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-solid"
-          >
-            View GitHub Profile →
-          </a>
-          <span className="text-muted font-mono text-xs">More repos available</span>
+          {filter === "All" && (
+            <a
+              href={`${githubProfile}?tab=repositories`}
+              className={styles.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                aria-hidden="true"
+                className={styles.branches}
+                viewBox="0 0 240 88"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                <path d="M0 44h240M36 44c22 0 22-32 44-32h46c22 0 22 32 44 32M66 44c22 0 22 32 44 32h34c22 0 22-32 44-32" />
+                <circle cx="36" cy="44" r="5" />
+                <circle cx="86" cy="12" r="5" />
+                <circle cx="116" cy="44" r="5" />
+                <circle cx="134" cy="76" r="5" />
+                <circle cx="188" cy="44" r="5" />
+              </svg>
+              <span>
+                Explore GitHub <Arrow />
+              </span>
+            </a>
+          )}
         </div>
       </div>
     </section>

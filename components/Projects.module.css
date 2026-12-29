@@ -1,0 +1,242 @@
+.header,
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header {
+  align-items: flex-end;
+  margin-bottom: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(4px, 0.7vw, 10px);
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 0.55rem clamp(0.5rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    color 180ms,
+    background 180ms,
+    border-color 180ms;
+}
+
+.filters button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.card,
+.github {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  transition:
+    border-color 240ms,
+    transform 300ms;
+}
+
+.card {
+  container-type: inline-size;
+  position: relative;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.cover img {
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.body {
+  padding: clamp(1.125rem, 1.75vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.body h3 {
+  font-size: clamp(1.35rem, 1.85vw, 1.625rem);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.body p {
+  font-size: 0.9625rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0.625rem 0 1.5rem;
+}
+
+.meta {
+  margin-top: auto;
+  gap: 0.7rem;
+}
+
+@container (max-width: 23rem) {
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.stack,
+.action,
+.github span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.stack {
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font: 0.75rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.stack li + li::before {
+  content: "/";
+  margin-right: 0.45rem;
+  opacity: 0.6;
+}
+
+.action {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+
+.action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.github {
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  gap: 1.75rem;
+  border-style: dashed;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.branches {
+  width: min(85%, 240px);
+  color: var(--accent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15% 80%,
+    transparent
+  );
+}
+
+.branches circle {
+  fill: var(--bg);
+  transition: fill 250ms;
+}
+
+.action svg,
+.github span svg {
+  transition: transform 250ms;
+}
+
+.card:focus-within,
+.filters button:focus-visible,
+.github:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.action:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover,
+  .github:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    transform: translateY(-4px);
+  }
+
+  .card:hover img {
+    transform: scale(1.045);
+  }
+
+  .github:hover .branches circle {
+    fill: currentColor;
+  }
+
+  .card:hover .action svg,
+  .github:hover span svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 999px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .github {
+    grid-column: 1 / -1;
+    padding: 1rem;
+  }
+
+  .branches {
+    display: none;
+  }
+}
+
+@media (max-width: 679px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

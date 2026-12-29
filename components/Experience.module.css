@@ -1,0 +1,266 @@
+.content h3 {
+  scroll-margin-top: 24px;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-block-end: 1.5rem;
+}
+
+.history,
+.courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.history {
+  gap: clamp(2.5rem, 7vw, 7rem);
+  margin-block: clamp(2rem, 4vw, 3.5rem) clamp(3.25rem, 6vw, 5rem);
+}
+
+.timeline {
+  padding-inline-start: 0.375rem;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.875rem;
+  padding: 0 0 1.75rem 1.5rem;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  bottom: -0.55rem;
+  left: 0;
+  border-left: 1px solid var(--line);
+}
+
+.timeline li:last-child::before {
+  display: none;
+}
+
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: -0.25rem;
+  top: 0.55rem;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  border-radius: 50%;
+  width: 0.5625rem;
+  height: 0.5625rem;
+}
+
+.timeline li:first-child::after {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.timeline h4 {
+  font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.timeline span {
+  margin-left: auto;
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--mono);
+}
+
+.timeline p {
+  flex-basis: 100%;
+}
+
+.timeline p,
+.certificates {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.certificates {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-block-start: 1.25rem;
+}
+
+.certificates svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.courses {
+  gap: 1.5rem;
+}
+
+.course {
+  --pad: clamp(1.125rem, 2.6vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: var(--pad);
+}
+
+.course h4 {
+  font-size: clamp(1.3125rem, 1.9vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  margin-bottom: 0.625rem;
+}
+
+.course p {
+  color: var(--muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.course > p {
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.diagram {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.controls,
+.controls > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.controls {
+  justify-content: space-between;
+  font: 0.8125rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.controls code {
+  color: var(--accent);
+  font-family: inherit;
+}
+
+.controls span {
+  margin-right: 0.375rem;
+}
+
+.controls button {
+  cursor: pointer;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  transition:
+    color 180ms,
+    border-color 180ms;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.trace {
+  display: block;
+  width: 100%;
+  margin: 0.5rem auto 0.75rem;
+  color: var(--muted);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-position: center;
+  background-size: 12px 12px;
+}
+
+.trace rect {
+  stroke: color-mix(in srgb, var(--muted) 45%, transparent);
+  fill: var(--panel);
+  transition:
+    fill 200ms,
+    stroke 200ms;
+}
+
+.trace text {
+  font: 600 21px var(--mono);
+  fill: currentColor;
+  stroke: none;
+}
+
+.active {
+  color: var(--accent);
+  stroke: var(--accent);
+}
+
+.active rect {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+
+.caption {
+  font-size: 0.9375rem;
+  min-height: 4lh;
+}
+
+.caption strong {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 1120px) {
+  .timeline li {
+    flex-direction: column;
+  }
+
+  .timeline span {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .history,
+  .courses {
+    grid-template-columns: 1fr;
+  }
+
+  .trace {
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .controls span {
+    display: none;
+  }
+
+  .caption {
+    min-height: 5lh;
+  }
+}

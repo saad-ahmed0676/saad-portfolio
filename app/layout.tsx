@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
-import { Syne, Space_Grotesk } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-grotesk",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Saad Ahmed — Software Engineer & Web Developer",
+  title: "Saad Ahmed — Software Engineer",
   description:
-    "Software Developer crafting web applications, C++ games, and digital experiences. Based in Islamabad, Pakistan.",
+    "Explore Saad Ahmed’s projects in systems programming, AI, games and web development. Computer science at FAST-NUCES Islamabad.",
 };
+
+// Apply the saved color scheme before the browser paints the first frame.
+const initialTheme = `try {
+  if (localStorage.getItem("saad-theme") === "light") document.documentElement.dataset.theme = "light";
+} catch {}`;
 
 export default function RootLayout({
   children,
@@ -28,12 +20,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${syne.variable} ${grotesk.variable}`}>
-      <body className="bg-base text-cream antialiased" suppressHydrationWarning>
-        {/* Film grain noise overlay — fixed, pointer-events: none */}
-        <div className="noise" aria-hidden="true" />
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
