@@ -9,7 +9,6 @@ const links = [
   ["work", "Projects"],
   ["about", "About"],
   ["experience", "Experience"],
-  ["coursework", "Coursework"],
 ];
 
 function toggleTheme() {

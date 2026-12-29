@@ -3,11 +3,11 @@
   overflow: clip;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 72% 48%, #11333266, transparent 50%), var(--bg);
+    radial-gradient(ellipse at 72% 48%, #55201855, transparent 50%), var(--bg);
 }
 :global([data-theme="light"]) .hero {
   background:
-    radial-gradient(ellipse at 72% 48%, #60ffd036, transparent 54%), var(--bg);
+    radial-gradient(ellipse at 72% 48%, #ff9b7836, transparent 54%), var(--bg);
 }
 .hero:before,
 .hero:after {
@@ -115,7 +115,7 @@
   transform: translateY(-50%);
   background: radial-gradient(
     ellipse closest-side at 50% 44%,
-    #3ce8bf51,
+    #ff5a374d,
     transparent
   );
   mask-image: linear-gradient(black 69%, transparent 92%);
@@ -131,8 +131,8 @@
   width: 166.667%;
   left: -33.333%;
   bottom: auto;
-  filter: drop-shadow(2px -1px 2px #56fbd269)
-    drop-shadow(6px -4px 28px #29f9ab17);
+  filter: drop-shadow(2px -1px 2px #ff816b69)
+    drop-shadow(6px -4px 28px #ff581e17);
 }
 .figure img {
   width: 100%;
@@ -156,19 +156,19 @@
   animation: orbit 95s linear infinite;
 }
 .star {
-  fill: #edfffa;
-  filter: drop-shadow(0 0 4px #47ffd4) drop-shadow(0 0 11px #36ffcb);
+  fill: #fff5ed;
+  filter: drop-shadow(0 0 4px #ff653c) drop-shadow(0 0 11px #ff5528);
 }
 .trail {
   stroke-dasharray: 13 90;
   animation: trail 6s linear infinite;
-  filter: drop-shadow(0 0 7px #47ffd4);
+  filter: drop-shadow(0 0 7px #ff653c);
 }
 :global([data-theme="light"]) .star {
   fill: var(--accent);
 }
 :global([data-theme="light"]) .trail {
-  stroke: #4ef7ca;
+  stroke: #ff7145;
 }
 .bottom,
 .location,
